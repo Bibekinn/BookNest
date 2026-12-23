@@ -1,0 +1,291 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BookNest | Project ReadMe</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f8f7f3;
+            color: #243c30;
+            font-family: "Segoe UI", Arial, sans-serif;
+            line-height: 1.75;
+        }
+
+        .container {
+            width: min(900px, calc(100% - 36px));
+            margin: 40px auto;
+        }
+
+        .header {
+            padding: 40px;
+            border-radius: 18px;
+            background: #205747;
+            color: #fff;
+        }
+
+        .eyebrow {
+            margin: 0 0 10px;
+            color: #c5e0d0;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        h1, h2 {
+            font-family: Georgia, "Times New Roman", serif;
+            font-weight: 500;
+        }
+
+        h1 {
+            margin: 0 0 12px;
+            font-size: 44px;
+        }
+
+        .header p:last-child {
+            margin: 0;
+            color: #e0ebe4;
+            font-size: 14px;
+        }
+
+        .section {
+            margin-top: 22px;
+            padding: 30px 35px;
+            border: 1px solid #e2e9e1;
+            border-radius: 16px;
+            background: #fff;
+        }
+
+        h2 {
+            margin: 0 0 16px;
+            color: #173f34;
+            font-size: 26px;
+        }
+
+        p, li, th, td {
+            font-size: 14px;
+        }
+
+        ul, ol {
+            padding-left: 22px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 18px 0;
+        }
+
+        th, td {
+            padding: 13px;
+            border: 1px solid #e2e9e1;
+            text-align: left;
+            overflow-wrap: anywhere;
+        }
+
+        th {
+            background: #edf4ef;
+            color: #205747;
+        }
+
+        code {
+            padding: 3px 6px;
+            border-radius: 5px;
+            background: #f0f4f0;
+            color: #205747;
+            overflow-wrap: anywhere;
+        }
+
+        .connection {
+            display: block;
+            padding: 12px;
+            white-space: normal;
+        }
+
+        .note {
+            padding: 15px 18px;
+            border-left: 4px solid #28735a;
+            border-radius: 6px;
+            background: #eef5f0;
+            font-size: 13px;
+        }
+
+        .warning {
+            border-left-color: #b88436;
+            background: #faf4e8;
+        }
+
+        .footer {
+            padding: 28px;
+            text-align: center;
+            color: #839087;
+            font-size: 12px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                margin: 20px auto;
+            }
+
+            .header {
+                padding: 28px 22px;
+            }
+
+            h1 {
+                font-size: 34px;
+            }
+
+            .section {
+                padding: 24px 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="container">
+        <header class="header">
+            <p class="eyebrow">PROJECT DOCUMENTATION</p>
+            <h1>BookNest</h1>
+            <p>Online Bookstore Management System<br>Mobile Web &amp; Multimedia Individual Assignment</p>
+        </header>
+
+        <section class="section">
+            <h2>1. Project Overview</h2>
+            <p>BookNest is a responsive, database-driven online bookstore developed using ASP.NET Web Forms, C#, HTML5, CSS3, Bootstrap, JavaScript, and Microsoft SQL Server LocalDB.</p>
+            <p>Customers can register, sign in, browse books, search by category, manage their shopping cart, place Cash on Delivery orders, review books, and track orders.</p>
+            <p>Administrators can manage books, categories, customer accounts, orders, payments, and visitor feedback.</p>
+        </section>
+
+        <section class="section">
+            <h2>2. System Requirements</h2>
+            <ul>
+                <li>Windows 10 or Windows 11</li>
+                <li>Visual Studio with the ASP.NET and web development workload</li>
+                <li>.NET Framework 4.8 Developer Pack</li>
+                <li>SQL Server Express LocalDB and SQL Server Object Explorer</li>
+                <li>Microsoft Edge, Google Chrome, or another modern browser</li>
+                <li>Internet access for externally loaded delivery map resources</li>
+            </ul>
+            <p class="note">The application database is stored in <code>App_Data/BookNest.mdf</code>.</p>
+        </section>
+
+        <section class="section">
+            <h2>3. Installation and Setup</h2>
+            <ol>
+                <li>Extract the complete BookNest project onto a Windows PC.</li>
+                <li>Open the supplied <code>.sln</code> solution file in Visual Studio.</li>
+                <li>Ensure .NET Framework 4.8 and SQL Server Express LocalDB are installed.</li>
+                <li>Verify that <code>App_Data/BookNest.mdf</code> is present.</li>
+                <li>Check the <code>BookNestConnection</code> connection string in <code>Web.config</code>.</li>
+                <li>Restore any missing NuGet packages if prompted.</li>
+                <li>Build the solution using <strong>Ctrl + Shift + B</strong>.</li>
+                <li>Run the site with IIS Express and open the localhost URL shown by Visual Studio.</li>
+            </ol>
+            <p class="note">The localhost port may vary between computers. Use the address shown by Visual Studio.</p>
+        </section>
+
+        <section class="section">
+            <h2>4. Database Configuration</h2>
+            <p><strong>Connection name:</strong> BookNestConnection</p>
+            <p><strong>Database engine:</strong> SQL Server Express LocalDB</p>
+            <p><strong>Instance:</strong> (LocalDB)\MSSQLLocalDB</p>
+            <p><strong>Database file:</strong> App_Data/BookNest.mdf</p>
+            <p><strong>Connection string:</strong></p>
+            <code class="connection">Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=|DataDirectory|\BookNest.mdf;Integrated Security=True</code>
+            <p>BookNest uses ADO.NET and parameterized SQL commands to read and update database records.</p>
+            <p class="note warning">If the database cannot be opened, verify LocalDB installation, the MDF file path, and the SQL Server instance name.</p>
+        </section>
+
+        <section class="section">
+            <h2>5. Test Accounts</h2>
+            <p>The following accounts should be used to evaluate role-based functionality.</p>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Role</th><th>Login Email</th><th>Password</th></tr></thead>
+                    <tbody>
+                        <tr><td>Administrator</td><td>hiadmin@gmail.com</td><td>admin1234</td></tr>
+                        <tr><td>Customer</td><td>termaia@pxy.com</td><td>Test1234</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            
+        </section>
+
+        <section class="section">
+            <h2>6. Customer Features</h2>
+            <ul>
+                <li>Registration, login, and logout</li>
+                <li>Profile editing and profile photo upload</li>
+                <li>Book browsing, search, and category filtering</li>
+                <li>Book details, ratings, and reviews</li>
+                <li>Shopping cart and quantity management</li>
+                <li>Stock validation and Cash on Delivery checkout</li>
+                <li>Delivery address search and map location selection</li>
+                <li>Order confirmation, order history, and tracking</li>
+            </ul>
+        </section>
+
+        <section class="section">
+            <h2>7. Administrator Features</h2>
+            <ul>
+                <li>Administrator dashboard and role-restricted pages</li>
+                <li>Book and category management</li>
+                <li>Book cover upload and archive/restore functionality</li>
+                <li>Customer account management</li>
+                <li>Order status and Cash on Delivery payment management</li>
+                <li>Visitor feedback management</li>
+            </ul>
+        </section>
+
+        <section class="section">
+            <h2>8. Security and Validation</h2>
+            <ul>
+                <li>ASP.NET Forms Authentication and role-based authorization</li>
+                <li>Server-side field validation and parameterized SQL queries</li>
+                <li>Restricted access to member and administrator pages</li>
+                <li>Image-upload type and size restrictions</li>
+                <li>Cart quantity, book availability, and checkout stock checks</li>
+            </ul>
+        </section>
+
+        <section class="section">
+            <h2>9. Testing Instructions</h2>
+            <ol>
+                <li>Register a new customer and log in.</li>
+                <li>Update the member profile and upload a photo.</li>
+                <li>Browse books and test title, author, and category filters.</li>
+                <li>Add an available book to the cart and update its quantity.</li>
+                <li>Proceed to checkout and enter delivery information.</li>
+                <li>Place a test Cash on Delivery order.</li>
+                <li>Verify order confirmation, history, and tracking.</li>
+                <li>Log in as Administrator and test management functions.</li>
+                <li>Verify that Customer accounts cannot access Admin-only pages.</li>
+            </ol>
+            <p class="note">Test orders may update stock quantities and other sample records in the database.</p>
+        </section>
+
+        <section class="section">
+            <h2>10. Additional Information</h2>
+            <p>The interface is designed for mobile, tablet, and desktop browsers.</p>
+            <p>Payment processing is demonstrated through Cash on Delivery; no online payment gateway is required.</p>
+            <p>External map services require an internet connection. Include book cover images and uploaded sample assets in the submitted project.</p>
+        </section>
+
+        <footer class="footer">BookNest &copy; 2026<br>Mobile Web &amp; Multimedia Individual Assignment</footer>
+    </main>
+</body>
+</html>

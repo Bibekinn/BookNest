@@ -1,0 +1,26 @@
+# Visual Studio and build output
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+[Bb]in/
+[Oo]bj/
+packages/
+TestResults/
+*.pubxml
+*.publishsettings
+*.pfx
+*.log
+.env
+.env.*
+# Local SQL Server files and user-generated content
+App_Data/
+*.mdf
+*.ndf
+*.ldf
+*.bak
+BookNest/Uploads/*/*
+!BookNest/Uploads/*/web.config
+Thumbs.db
+.DS_Store
