@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BookNest | Interactive storefront preview</title>
+<meta name="description" content="Explore a sample shelf and try the cart in this browser-only preview of Bibek Pyakurel’s ASP.NET Web Forms bookstore.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf7f2;color:#173f34;font:15px/1.55 'Segoe UI',Arial,sans-serif}p{margin:0}a{color:inherit}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button{font-weight:600;border:none;border-radius:30px;padding:10px 18px;background:#1e6353;color:white}button:hover{background:#123e34}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #bd702b;outline-offset:4px}
+.wrap{width:min(1120px,91%);margin:auto}header{color:white;background:#1e4d3b}nav,.bar,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}nav{padding:15px 0}.logo{font-size:26px;font-weight:700;letter-spacing:.5px;text-decoration:none}.logo span{color:#e0a458}nav button{background:#f8efdb;color:#1e4d3b}nav button:hover{background:white}nav small{margin-right:auto;padding-left:18px;border-left:1px solid #ffffff65;letter-spacing:1px}
+main.wrap{margin-top:28px}
+
+.bn-home {
+    color: #1b4437;
+    padding: 12px 0 65px;
+}
+
+/* HERO */
+
+.bn-home-hero {
+    display: grid;
+    grid-template-columns: 1fr 0.83fr;
+    gap: 28px;
+    align-items: stretch;
+    min-height: 450px;
+    margin-bottom: 70px;
+}
+
+.bn-home-hero-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 48px 30px 48px 12px;
+}
+
+.bn-home-eyebrow,
+.bn-home-section-label {
+    display: block;
+    margin-bottom: 17px;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 2px;
+    color: #5b8776;
+}
+
+.bn-home-hero h1 {
+    max-width: 590px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(42px, 5.5vw, 78px);
+    font-weight: 500;
+    line-height: 1.06;
+    letter-spacing: -0.055em;
+    color: #173f34;
+    margin: 0 0 26px;
+}
+
+    .bn-home-hero h1 em {
+        display: block;
+        color: #37816a;
+        font-weight: 400;
+    }
+
+.bn-home-hero-copy > p {
+    max-width: 385px;
+    color: #758279;
+    font-size: 15px;
+    line-height: 1.85;
+    margin-bottom: 30px;
+}
+
+.bn-home-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 22px;
+}
+
+.bn-home-primary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    padding: 14px 25px;
+    border-radius: 50px;
+    background: #1e6353;
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 650;
+    transition: background .2s, transform .2s;
+}
+
+    .bn-home-primary-btn:hover {
+        background: #164b3e;
+        color: #fff;
+        transform: translateY(-2px);
+    }
+
+.bn-home-text-link {
+    color: #245d4b;
+    font-size: 13px;
+    font-weight: 650;
+    text-decoration: underline;
+    text-underline-offset: 5px;
+}
+
+    .bn-home-text-link:hover {
+        color: #163e32;
+    }
+
+/* EDITORIAL READING CARD */
+
+.bn-home-hero-art {
+    min-width: 0;
+}
+
+.bn-home-reading-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    min-height: 450px;
+    padding: 42px;
+    overflow: hidden;
+    border-radius: 23px;
+    background: #1d5c4b;
+    color: #fff;
+    text-align: center;
+}
+
+.bn-reading-label,
+.bn-reading-footer {
+    position: relative;
+    z-index: 2;
+    font-size: 10px;
+    font-weight: 650;
+    letter-spacing: 2.2px;
+    color: #c9e1d5;
+}
+
+.bn-reading-ornament {
+    margin: 32px 0 18px;
+    font-size: 28px;
+    color: #e9bc81;
+}
+
+.bn-home-reading-card blockquote {
+    position: relative;
+    z-index: 2;
+    max-width: 380px;
+    margin: 0 0 35px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(28px, 3vw, 45px);
+    line-height: 1.28;
+    letter-spacing: -1.2px;
+    font-weight: 400;
+    color: #fff;
+}
+
+.bn-reading-book-art {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: end;
+    justify-content: center;
+    gap: 8px;
+    height: 95px;
+    margin-bottom: 22px;
+}
+
+.bn-reading-book {
+    position: relative;
+    display: block;
+    width: 55px;
+    border-radius: 3px 6px 6px 3px;
+    box-shadow: 5px 6px 12px rgba(0,0,0,.18);
+}
+
+    .bn-reading-book::before {
+        content: "";
+        position: absolute;
+        left: 7px;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: rgba(255,255,255,.3);
+    }
+
+    .bn-reading-book.one {
+        height: 75px;
+        background: #d5b58b;
+        transform: rotate(-9deg);
+    }
+
+    .bn-reading-book.two {
+        height: 90px;
+        background: #f3e7d2;
+        transform: rotate(4deg);
+    }
+
+    .bn-reading-book.three {
+        height: 66px;
+        background: #b97b65;
+        transform: rotate(12deg);
+    }
+@media(max-width:760px){
+    .bn-home-hero {
+        grid-template-columns: 1fr;
+        gap: 22px;
+        margin-bottom: 52px;
+        min-height: 0;
+    }
+
+    .bn-home-hero-copy {
+        align-items: center;
+        padding: 30px 10px 12px;
+        text-align: center;
+    }
+
+    .bn-home-eyebrow {
+        font-size: 9px;
+        margin-bottom: 15px;
+    }
+
+    .bn-home-hero h1 {
+        font-size: clamp(36px, 9vw, 49px);
+        max-width: 410px;
+        margin-bottom: 17px;
+    }
+
+    .bn-home-hero-copy > p {
+        max-width: 350px;
+        font-size: 13px;
+        margin-bottom: 22px;
+    }
+
+    .bn-home-actions {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .bn-home-primary-btn {
+        font-size: 12px;
+        padding: 12px 20px;
+    }
+
+    .bn-home-text-link {
+        font-size: 12px;
+    }
+
+    .bn-home-reading-card {
+        min-height: 300px;
+        padding: 28px;
+        border-radius: 18px;
+    }
+
+        .bn-home-reading-card blockquote {
+            max-width: 260px;
+            margin-bottom: 15px;
+            font-size: 30px;
+        }
+
+    .bn-reading-ornament {
+        margin: 16px 0 8px;
+    }
+
+    .bn-reading-book-art {
+        height: 70px;
+        margin-bottom: 13px;
+    }
+
+    .bn-reading-book {
+        width: 43px;
+    }
+
+        .bn-reading-book.one {
+            height: 55px;
+        }
+
+        .bn-reading-book.two {
+            height: 68px;
+        }
+
+        .bn-reading-book.three {
+            height: 50px;
+        }
+}
+.bn-home-hero-copy>p{color:#53685f}.bn-home-eyebrow,.bn-home-section-label{color:#426a5a}.bn-home-hero{margin-bottom:42px}.bn-home-hero-copy{padding-right:0}.bn-home-hero h1{font-size:clamp(44px,5.35vw,69px)}
+#featured,footer{border-top:1px solid #cedad2;padding:34px 0}h2,h3{margin:0;font:normal 38px/1.12 Georgia,serif;letter-spacing:-1px}.bn-home-section-label{margin:0 0 6px}.filters{display:flex;gap:10px;max-width:100%}input,select{background:white;border:1px solid #bdcdc3;border-radius:8px;padding:10px 14px;min-width:0}input{width:245px}#shelf{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin:26px 0 12px}article{min-width:0;display:flex;flex-direction:column}article h3{font-size:24px;margin:16px 0 4px}article p{color:#54695e;font-size:14px;margin-bottom:15px}.row{margin-top:auto}.row button{font-size:13px}.stage{background:#eee9df;padding:26px;border-radius:12px;display:grid;place-items:center}
+.cover{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;width:100%;max-width:146px;aspect-ratio: .68;box-shadow:3px 6px 9px #35261136,inset 5px 0 0 #0002,inset 7px 0 0 #fff2;outline:1px solid #ffefc480;outline-offset:-9px;background:var(--cover);border-radius:2px 5px 5px 2px;color:#fff4d6;text-align:center;padding:23px 15px 23px 18px;font:italic 24px/1.02 Georgia,serif}.cover small{font:10px/1.4 'Segoe UI',sans-serif;letter-spacing:1px;text-transform:uppercase}.cover i{font:34px Georgia;color:#f2ce8f}
+footer{margin:12px 0 0;font-size:14px}footer p{max-width:760px}footer a{font-weight:600}dialog{width:min(465px,92%);padding:26px;border:0;border-radius:16px;background:#faf7f2;color:#173f34}dialog::backdrop{background:#0c2a24aa}dialog h2{font-size:30px}dialog p{font-size:14px;margin:16px 0}.item{border-top:1px solid #cedad2;padding:14px 0;display:flex;align-items:center;justify-content:space-between;gap:8px}.item div{flex-shrink:0}.item button{padding:6px 12px}#status{min-height:24px;font-size:14px}
+@media(max-width:950px){#shelf{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){main.wrap{margin-top:6px}nav small{font-size:11px;letter-spacing:0;padding-left:9px}nav{gap:10px}.logo{font-size:21px}nav button{padding:8px 12px}.bn-home-hero h1{font-size:clamp(35px,9.8vw,48px)}.bn-home-hero{margin-bottom:28px}.filters{width:100%}input,select{font-size:14px;padding:10px}input{flex:1}#shelf{gap:24px 12px}.stage{padding:16px 12px}.cover{font-size:19px;padding:16px 11px 16px 14px}.cover i{font-size:25px}.cover small{font-size:8px}article h3{font-size:21px}article p{font-size:13px}.row{gap:8px}.row button{padding:9px 11px;font-size:12px}}
+@media(max-width:370px){nav small{display:none}.filters{flex-wrap:wrap}#shelf{grid-template-columns:1fr}.cover{font-size:23px}}
+</style>
+</head>
+<body>
+<header><nav class="wrap"><a href="#" class="logo">Book<span>Nest</span></a><small>Portfolio preview</small><button id="view">Cart (<span id="count">0</span>)</button></nav></header>
+<main class="wrap bn-home">
+<section class="bn-home-hero"
+                 aria-labelledby="heroTitle">
+
+            <div class="bn-home-hero-copy">
+
+                <span class="bn-home-eyebrow">
+                    WELCOME TO BOOKNEST
+                </span>
+
+                <h1 id="heroTitle">
+                    A little more
+                    <em>reading.</em>
+                    A lot more living.
+                </h1>
+
+                <p>
+                    Discover stories worth staying up for.
+                    Your next favourite book is just a page away.
+                </p>
+
+                <div class="bn-home-actions">
+
+                    <a 
+                       href="#featured"
+                       class="bn-home-primary-btn">
+                        Explore Books
+                        <span aria-hidden="true">&rarr;</span>
+                    </a>
+
+                    <a href="#project"
+                       class="bn-home-text-link">
+                        About this project
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- EDITORIAL READING PANEL -->
+            <div class="bn-home-hero-art"
+                 aria-label="Reading inspiration">
+
+                <div class="bn-home-reading-card">
+
+                    <span class="bn-reading-label">
+                        A MOMENT TO YOURSELF
+                    </span>
+
+                    <div class="bn-reading-ornament"
+                         aria-hidden="true">
+                        &#10022;
+                    </div>
+
+                    <blockquote>
+                        There is always time
+                        for one more chapter.
+                    </blockquote>
+
+                    <div class="bn-reading-book-art"
+                         aria-hidden="true">
+                        <span class="bn-reading-book one"></span>
+                        <span class="bn-reading-book two"></span>
+                        <span class="bn-reading-book three"></span>
+                    </div>
+
+                    <span class="bn-reading-footer">
+                        READ MORE. DISCOVER MORE.
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+<section id="featured" aria-labelledby="shelfTitle">
+<div class="bar"><div><span class="bn-home-section-label">SAMPLE CATALOGUE</span><h2 id="shelfTitle">Featured reads</h2></div>
+<div class="filters"><input type="search" id="query" placeholder="Search by title or author" aria-label="Search by title or author"><select id="genre" aria-label="Filter by genre"><option value="">All genres</option><option>Adventure</option><option>Fiction</option><option>Mystery</option></select></div></div>
+<div id="shelf"></div><p id="status" role="status"></p>
+</section>
+<footer id="project"><p><strong>BookNest by Bibek Pyakurel</strong><br>This preview adapts the home page of an ASP.NET Web Forms bookstore. Try a search or build a sample cart. Refreshing clears your cart. Accounts, orders and the SQL Server database are offline here.</p><a href="https://github.com/Bibekinn">GitHub profile ↗</a></footer>
+</main>
+<dialog id="cart" aria-labelledby="cartTitle"><div class="bar"><h2 id="cartTitle">Your cart</h2><button id="closeCart">Close</button></div><p>Sample prices only. This preview cannot place orders or take payments.</p><div id="lines"></div><div class="bar"><b>Subtotal</b><b id="total" aria-live="polite"></b></div></dialog>
+<script>
+const books=[
+ ['Little Women','Louisa May Alcott','Fiction',1250,'#833e3a','❦'],
+ ['Treasure Island','Robert Louis Stevenson','Adventure',1000,'#1a4657','⚓'],
+ ['The Moonstone','Wilkie Collins','Mystery',1425,'#493659','☾'],
+ ['Persuasion','Jane Austen','Fiction',1175,'#46634b','✤']
+];
+const el=id=>document.getElementById(id), quantities=books.map(()=>0),money=cents=>'$'+(cents/100).toFixed(2);
+function render(){
+ const q=el('query').value.trim().toLowerCase(), genre=el('genre').value;
+ let found=0;
+ el('shelf').innerHTML=books.map(([title,author,type,price,color,symbol],i)=>{
+  if((genre&&genre!==type)||!(title+' '+author).toLowerCase().includes(q))return '';
+  found++;
+  return `<article><div class="stage" aria-hidden="true"><div class="cover" style="--cover:${color}"><small>${type}</small>${title}<i>${symbol}</i><small>${author}</small></div></div><h3>${title}</h3><p>${author}</p><div class="row"><strong>${money(price)}</strong><button data-add="${i}" aria-label="Add ${title} to cart">Add to cart</button></div></article>`;
+ }).join('');
+ el('status').textContent=found?'':'No matching books. Try another title or genre.';
+}
+function update(){
+ el('count').textContent=quantities.reduce((a,b)=>a+b,0);
+ el('lines').innerHTML=books.map(([title,,,price],i)=>quantities[i]?`<div class="item"><span>${title}<br>${money(price*quantities[i])}</span><div><button aria-label="Remove one ${title}" data-step="-1" data-id="${i}">−</button> ${quantities[i]} <button aria-label="Add one ${title}" data-step="1" data-id="${i}">+</button></div></div>`:'').join('')||'<p>Your cart is empty.</p>';
+ el('total').textContent=money(books.reduce((sum,b,i)=>sum+b[3]*quantities[i],0));
+}
+el('query').oninput=el('genre').onchange=render;
+el('shelf').onclick=e=>{const i=e.target.dataset.add;if(i===undefined)return;quantities[i]++;update();el('status').textContent=books[i][0]+' added to cart.';el('cart').showModal()};
+el('view').onclick=()=>el('cart').showModal();
+el('closeCart').onclick=()=>el('cart').close();
+el('lines').onclick=e=>{const {id,step}=e.target.dataset;if(!step)return;quantities[id]+=Number(step);update();(el('lines').querySelector(`[data-id="${id}"][data-step="${step}"]`)||el('closeCart')).focus()};
+render();update();
+</script>
+</body></html>
